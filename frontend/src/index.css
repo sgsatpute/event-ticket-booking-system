@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #f3f5fa;
+  --color-ink: #151b33;
+  --color-muted: #5d6585;
+  --color-line: #d9deee;
+  --color-brand: #3d35e8;
+  --color-brand-dark: #2a23b8;
+  --color-stub: #fff3d6;
+  --color-ok: #14795a;
+  --color-bad: #b42340;
+}
+
+body { @apply bg-paper font-sans text-ink antialiased; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+
+/* Ticket shape: notches cut at the perforation between body and stub. */
+.ticket {
+  --notch: 11px;
+  --cut: 74%;
+  -webkit-mask: radial-gradient(circle var(--notch) at var(--cut) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle var(--notch) at var(--cut) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle var(--notch) at var(--cut) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle var(--notch) at var(--cut) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+@media (max-width: 520px) { .ticket { --cut: 68%; } }
+
+@utility btn { @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+.btn-primary { @apply btn bg-brand text-white hover:bg-brand-dark; }
+.btn-ghost { @apply btn border border-line bg-white text-ink hover:border-brand; }
+.btn-danger { @apply btn border border-bad/30 bg-white text-bad hover:bg-bad/5; }
+.field { @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm placeholder:text-muted/70; }
+.label { @apply mb-1 block text-sm font-medium; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
