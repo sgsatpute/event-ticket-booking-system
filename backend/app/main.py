@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 
 from . import database
 from .errors import AppError
+from .routers import auth
 
 
 @asynccontextmanager
@@ -29,3 +30,4 @@ async def app_error_handler(_: Request, exc: AppError):
     return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
 
 
+app.include_router(auth.router)
