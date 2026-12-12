@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Stubhub Lite — Event Ticket Booking System
 
 Full-stack TDD kata: a FastAPI + SQLite REST API with JWT auth, and a React + Tailwind single-page app.
@@ -84,3 +85,7 @@ Errors return `{ "detail": "..." }` with 400 (rule violation), 401, 403, 404, 40
 **Reflection:** AI made this the fastest way to get a complete, tested full-stack app from a written spec: the backend rules, 35 tests and a responsive UI came together in one sitting. The cost is that I did not write this code myself, so my main job now is to read it, understand the design choices (service layer, atomic seat updates, price locked at booking time) and be able to explain and change them. Next time I would write the failing tests myself first and use AI for the implementation, so the red-green history reflects my own process.
 
 **Chat history:** This archive does not include a complete AI chat export. Add the original, unedited assessment-related AI conversation export to `prompts/` before submission. Do not use a summary or reconstructed transcript.
+=======
+# event-ticket-booking-system
+Event ticket booking system built for the Incubyte Software Craftsperson Apprenticeship assessment
+>>>>>>> 25abcd302be34ee7d8353cd6cea8e895d336da89
