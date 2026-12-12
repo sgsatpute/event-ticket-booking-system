@@ -6,7 +6,9 @@ from sqlalchemy.orm import Session
 
 from ..database import get_db
 from ..deps import admin_user, current_user
-from ..schemas import AddSeatsIn, EventCreate, EventOut, EventUpdate
+from ..models import User
+from ..schemas import AddSeatsIn, BookIn, BookingOut, EventCreate, EventOut, EventUpdate
+from ..services import bookings as booking_service
 from ..services import events as event_service
 
 router = APIRouter(prefix="/api/events", tags=["events"], dependencies=[Depends(current_user)])
@@ -51,3 +53,8 @@ def delete_event(event_id: int, db: Session = Depends(get_db)):
 @router.post("/{event_id}/add-seats", response_model=EventOut, dependencies=[Depends(admin_user)])
 def add_seats(event_id: int, body: AddSeatsIn, db: Session = Depends(get_db)):
     return event_service.add_seats(db, event_id, body.seats)
+
+
+@router.post("/{event_id}/book", response_model=BookingOut, status_code=status.HTTP_201_CREATED)
+def book(event_id: int, body: BookIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return booking_service.book_tickets(db, user, event_id, body.tickets)
