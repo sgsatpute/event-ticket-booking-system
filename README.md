@@ -47,7 +47,7 @@ Register `admin@example.com` (admin) to add events, then register a normal user 
 ```bash
 cd backend && pytest --cov=app --cov-report=term-missing
 ```
-Latest result: **34 passed, 96% coverage** — full output in [`docs/test-report.txt`](docs/test-report.txt).
+Latest result: **35 passed, 96% coverage** — full output in [`docs/test-report.txt`](docs/test-report.txt).
 
 ## API
 | Method | Path | Access |
