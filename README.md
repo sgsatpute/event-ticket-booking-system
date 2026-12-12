@@ -63,7 +63,17 @@ Latest result: **35 passed, 96% coverage** — full output in [`docs/test-report
 Errors return `{ "detail": "..." }` with 400 (rule violation), 401, 403, 404, 409 (duplicate code / already cancelled), or 422 (malformed input).
 
 ## Screenshots
-_Add your screenshots here (login, events, booking dialog, my bookings, admin)._
+| Login | Events + search |
+|---|---|
+| ![Login](screenshots/01-login.png) | ![Events](screenshots/02-events.png) |
+
+| Book dialog | My bookings |
+|---|---|
+| ![Book](screenshots/03-book-dialog.png) | ![My bookings](screenshots/04-my-bookings.png) |
+
+| Admin | Mobile |
+|---|---|
+| ![Admin](screenshots/05-admin.png) | ![Mobile](screenshots/06-mobile.png) |
 
 ## My AI Usage
 
