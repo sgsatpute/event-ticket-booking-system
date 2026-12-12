@@ -81,6 +81,6 @@ Errors return `{ "detail": "..." }` with 400 (rule violation), 401, 403, 404, 40
 
 **How I used it:** I gave Claude the assessment PDF and asked it to build everything it describes. Claude generated the FastAPI backend, the pytest suite, the React/Tailwind frontend, this README and the git history. The commit history was assembled after the code was written: the tests were committed first and run to confirm they failed (red), then the implementation was added and run to confirm they passed (green). It is a reconstruction of a red-green flow, not a record of writing the tests before the code. Every commit carries the Claude co-author trailer.
 
-**Reflection:** <add your own reflection here before submitting>
+**Reflection:** AI made this the fastest way to get a complete, tested full-stack app from a written spec: the backend rules, 35 tests and a responsive UI came together in one sitting. The cost is that I did not write this code myself, so my main job now is to read it, understand the design choices (service layer, atomic seat updates, price locked at booking time) and be able to explain and change them. Next time I would write the failing tests myself first and use AI for the implementation, so the red-green history reflects my own process.
 
 Complete, unedited chat exports are in [`prompts/`](prompts/).
